@@ -48,7 +48,10 @@ def run(seconds):
             cv2.imshow(TITLE, out)
             count += 1
             detections += int(raw is not None)
-            if cv2.waitKey(1) & 255 in (27, ord("q"), ord("Q")):
+            key = cv2.waitKey(1) & 255
+            if key in (ord("d"), ord("D")):
+                ui.debug = not ui.debug
+            if key in (27, ord("q"), ord("Q")):
                 break
             if cv2.getWindowProperty(TITLE, cv2.WND_PROP_VISIBLE) < 1:
                 break
